@@ -37,7 +37,7 @@ lib/site/boot.js           client boot: which modules start on which page
 lib/site/js/               one module per feature (hero, scenes, shop/cart, quote, calculator, fx, forms)
 lib/site/data/             demo products + placeholder reviews
 styles/                    tokens, base, components, sections, theme, upgrade, pages
-public/frames/             hero frame sequence (desktop) and frames/m/ (mobile)
+public/frames/             hero frame sequence (landscape) and frames/p/ (portrait cut for upright phones/tablets)
 public/img/                photography; img/products/p1–p8.webp product shots
 docs/IMPLEMENTATION_PLAN.md  phased production plan
 scripts/                   ffmpeg helpers to regenerate frames
@@ -86,7 +86,7 @@ Palette "Golden Hour" — sampled from the reference photos (warm dusk, honey su
 
 ## Hero frame sequence
 
-Generated from `final shot.mp4` (1344×768, 24fps, 158 frames) with `scripts/frames.sh`. Desktop frames 1344w webp q72, mobile 720w. Canvas draws with `object-fit: cover` math and preloads progressively (first frame first).
+Generated from `final shot.mp4` (1344×768, 24fps, 158 frames) with `scripts/frames.sh`. Landscape frames 1344w webp q72; portrait frames are a 576×768 cut around the house, enlarged to 720×960 (lanczos + light sharpening), used when the screen is upright and ≤1100px wide. Canvas draws with `object-fit: cover` math and preloads progressively (first frame first).
 
 ## Quality checks before saying "done"
 

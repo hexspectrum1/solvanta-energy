@@ -39,7 +39,7 @@ Header, footer, cart drawer and dialogs are injected on every page by `src/js/sh
 
 | Module | What it does | Port plan |
 |---|---|---|
-| `hero.js` | 158-frame canvas scrub (desktop 1344w, mobile 720w webp), preloader | Client component; keep frame assets |
+| `hero.js` | 158-frame canvas scrub (landscape 1344w, portrait cut 720×960 webp), preloader | Client component; keep frame assets |
 | `scenes.js` | Energy-flow story, exploded panel, sunrise, horizontal process, monitor dashboard | Client components, one per scene |
 | `fx.js` | Heading word reveals, magnetic buttons, card glow, page curtain, reviews marquee, area map, timeline | Shared client hooks |
 | `shop.js` | Catalogue grid, filters, quick view, cart drawer with system check, fly-to-cart | Re-implement against the database |
