@@ -1,0 +1,70 @@
+:root {
+  /* Palette "Golden Hour" — sampled from the reference photography:
+     warm dusk shadows, honey sun, peach & lavender sky, sand studio light. */
+  --midnight: #14100d;      /* warm espresso dusk — dark sections */
+  --midnight-2: #1b1510;
+  --surface: #221b15;       /* dark cards */
+  --surface-2: #2b221a;
+  --line: rgba(247, 222, 186, 0.12);
+  --line-soft: rgba(247, 222, 186, 0.08);
+  --champagne: #f5b553;     /* honey sun — primary accent */
+  --champagne-hi: #f9cd85;
+  --amber: #ef8f3a;         /* deep sunset orange — glows only */
+  --ember: #d8643a;         /* coral horizon */
+  --peach: #f6c3a0;
+  --rose: #e9a7a0;
+  --lavender: #c9bdd9;      /* upper evening sky */
+  --ivory: #f7efe3;         /* warm cream — day sections */
+  --ivory-2: #efe2cf;       /* sand — product backdrop */
+  --sand: #e8d8c0;
+  --day-ink: #261c14;       /* warm near-black text on cream */
+  --day-muted: #6f5f51;
+  --day-line: rgba(38, 28, 20, 0.12);
+  --sky: #c9bdd9;
+  --eco: #6f9a55;           /* lawn green — savings only */
+  --eco-hi: #9cc57f;
+  --text: #fbf3e8;
+  --muted: #c3b2a0;
+  --dim: #8f7f70;
+  --danger: #ff8a72;
+
+  /* Glass */
+  --glass-dark: rgba(255, 238, 214, 0.07);
+  --glass-dark-border: rgba(255, 236, 210, 0.16);
+  --glass-light: rgba(255, 252, 246, 0.52);
+  --glass-light-border: rgba(255, 255, 255, 0.7);
+  --glass-blur: blur(22px) saturate(1.6);
+
+  --sunset: linear-gradient(120deg, #f9cd85 0%, #f5b553 35%, #ef8f3a 70%, #d8643a 100%);
+  --sky-grad: linear-gradient(180deg, #c9bdd9 0%, #f3cdb9 45%, #f6c08a 75%, #f5b553 100%);
+
+  /* Type */
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+
+  --fs-display: clamp(3.1rem, 1.6rem + 6.2vw, 7.25rem);
+  --fs-h1: clamp(2.7rem, 1.6rem + 4.2vw, 5.25rem);
+  --fs-h2: clamp(2.3rem, 1.4rem + 3.1vw, 4rem);
+  --fs-h3: clamp(1.45rem, 1.2rem + 0.9vw, 1.95rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.7rem;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.5s;
+
+  --header-h: 80px;
+}

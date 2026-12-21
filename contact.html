@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gratis offerte en contact — Solvanta Energy</title>
+    <meta name="description" content="Vraag in drie korte stappen een gratis offerte aan voor zonnepanelen, een thuisbatterij of een laadpaal. Reactie binnen twee werkdagen." />
+    <meta name="theme-color" content="#14100D" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style id="sv-boot">
+      /* Instant boot screen: shows before any stylesheet or script has loaded. */
+      html{background:#14100D;color-scheme:dark}
+      html:not(.sv-ready){overflow:hidden}
+      html:not(.sv-ready) body{visibility:hidden}
+      html:not(.sv-ready)::after{content:"";position:fixed;left:50%;top:50%;z-index:10000;width:160px;height:62px;margin:-62px 0 0 -80px;pointer-events:none;
+        background:linear-gradient(90deg,transparent,#F5B553,transparent) bottom/100% 1px no-repeat,
+        radial-gradient(circle at 50% 100%,#FDE2B0 0,#F5B553 14px,#EF8F3A 24px,#E07A3C 32px,rgba(239,143,58,.28) 34px,rgba(239,143,58,.12) 44px,transparent 62px);
+        animation:sv-boot 1.4s cubic-bezier(.22,1,.36,1) infinite alternate}
+      @keyframes sv-boot{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){html:not(.sv-ready)::after{animation:none}}
+    </style>
+    <noscript><style>html body{visibility:visible!important}html::after{display:none!important}</style></noscript>
+    <script>try{sessionStorage.getItem('sv-nav')&&document.documentElement.classList.add('is-nav')}catch(e){}setTimeout(function(){document.documentElement.classList.add('sv-ready')},5000)</script>
+  </head>
+  <body class="subpage" data-page="contact" data-hero="dark">
+    <a class="skip-link" href="#main">Direct naar de inhoud</a>
+    <div class="grain" aria-hidden="true"></div>
+    <main id="main">
+      <section class="contact-page" aria-labelledby="cp-title">
+        <div class="cp-bg" aria-hidden="true"><img src="img/ref-5.webp" alt="" width="1600" height="900" data-parallax="6" /></div>
+        <div class="container cp-grid">
+          <div class="cp-copy">
+            <span class="label">Gratis offerte</span>
+            <h1 class="h-display" id="cp-title" data-reveal>Uw dak, <em class="serif-italic">doorgerekend.</em></h1>
+            <p class="lead" data-reveal>Drie korte stappen, twee minuten. Binnen twee werkdagen ontvangt u een dakscan met legplan en een vaste prijs, vrijblijvend.</p>
+            <ul class="cp-cards">
+              <li><a class="contact-card" href="tel:+31200000000"><svg aria-hidden="true"><use href="#i-phone" /></svg><span><small>Bel ons</small>+31 20 000 0000</span></a></li>
+              <li><a class="contact-card" href="https://wa.me/31200000000?text=Hallo%20Solvanta%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp" /></svg><span><small>WhatsApp</small>Stuur een bericht</span></a></li>
+              <li><a class="contact-card" href="mailto:info@solvanta.example"><svg aria-hidden="true"><use href="#i-mail" /></svg><span><small>E-mail</small>info@solvanta.example</span></a></li>
+              <li><div class="contact-card"><svg aria-hidden="true"><use href="#i-clock" /></svg><span><small>Bereikbaar</small>Ma–vr 8:00–18:00</span></div></li>
+            </ul>
+          </div>
+          <div class="quote-card quote-card--page" data-quote-wizard="contact"></div>
+        </div>
+      </section>
+
+      <section class="day after-steps" data-theme="light" aria-labelledby="after-title">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <div>
+              <span class="label">Na uw aanvraag</span>
+              <h2 class="h2" id="after-title" data-reveal>Wat u van ons <em class="serif-italic">kunt verwachten.</em></h2>
+            </div>
+            <p class="lead lead--day" data-reveal>Geen verkooppraatjes, wel een helder plan. U beslist pas als alles klopt.</p>
+          </div>
+          <ol class="after-list">
+            <li class="value-card value-card--light" data-reveal><span class="after-num">1</span><span class="mono">Binnen 1 werkdag</span><h3>Persoonlijk contact</h3><p>Een adviseur belt of mailt u om uw situatie door te nemen.</p></li>
+            <li class="value-card value-card--light" data-reveal><span class="after-num">2</span><span class="mono">Binnen 2 werkdagen</span><h3>Dakscan en vaste prijs</h3><p>U ontvangt een legplan, de verwachte opbrengst en één heldere prijs.</p></li>
+            <li class="value-card value-card--light" data-reveal><span class="after-num">3</span><span class="mono">Na uw akkoord</span><h3>Installatie op afspraak</h3><p>Wij plannen de installatie. U betaalt pas na oplevering.</p></li>
+          </ol>
+          <div class="city-strip" data-reveal>
+            <span class="mono">Actief in</span>
+            <b>Amsterdam</b><i aria-hidden="true">·</i><b>Rotterdam</b><i aria-hidden="true">·</i><b>Utrecht</b><i aria-hidden="true">·</i><b>Den Haag</b>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

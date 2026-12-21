@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Webwinkel — Zonnepanelen, batterijen en laadpalen | Solvanta Energy</title>
+    <meta name="description" content="Zonnepanelen, thuisbatterijen, omvormers, laadpalen en complete pakketten, inclusief installatie in de Randstad. U betaalt pas na akkoord." />
+    <meta name="theme-color" content="#14100D" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style id="sv-boot">
+      /* Instant boot screen: shows before any stylesheet or script has loaded. */
+      html{background:#14100D;color-scheme:dark}
+      html:not(.sv-ready){overflow:hidden}
+      html:not(.sv-ready) body{visibility:hidden}
+      html:not(.sv-ready)::after{content:"";position:fixed;left:50%;top:50%;z-index:10000;width:160px;height:62px;margin:-62px 0 0 -80px;pointer-events:none;
+        background:linear-gradient(90deg,transparent,#F5B553,transparent) bottom/100% 1px no-repeat,
+        radial-gradient(circle at 50% 100%,#FDE2B0 0,#F5B553 14px,#EF8F3A 24px,#E07A3C 32px,rgba(239,143,58,.28) 34px,rgba(239,143,58,.12) 44px,transparent 62px);
+        animation:sv-boot 1.4s cubic-bezier(.22,1,.36,1) infinite alternate}
+      @keyframes sv-boot{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){html:not(.sv-ready)::after{animation:none}}
+    </style>
+    <noscript><style>html body{visibility:visible!important}html::after{display:none!important}</style></noscript>
+    <script>try{sessionStorage.getItem('sv-nav')&&document.documentElement.classList.add('is-nav')}catch(e){}setTimeout(function(){document.documentElement.classList.add('sv-ready')},5000)</script>
+  </head>
+  <body class="subpage" data-page="shop" data-hero="dark">
+    <a class="skip-link" href="#main">Direct naar de inhoud</a>
+    <div class="grain" aria-hidden="true"></div>
+    <main id="main">
+      <section class="page-hero shop-hero" aria-labelledby="shop-hero-title">
+        <div class="shop-hero-glow" aria-hidden="true"></div>
+        <div class="container shop-hero-grid">
+          <div class="shop-hero-copy">
+            <span class="label">Webwinkel</span>
+            <h1 class="h-display" id="shop-hero-title" data-reveal>Alles voor uw <em class="serif-italic">eigen centrale.</em></h1>
+            <p class="lead" data-reveal>Panelen, batterijen, omvormers en laadpalen, gekozen op rendement en levensduur. Elke bestelling wordt eerst gecontroleerd door een adviseur.</p>
+            <ul class="hero-trust" data-reveal>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Gratis dakscan</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Eigen monteurs</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Betalen na oplevering</li>
+            </ul>
+          </div>
+          <div class="shop-hero-stack" aria-hidden="true">
+            <figure class="float float--a" data-parallax="10"><img src="img/products/p1.webp" alt="" width="1200" height="900" /></figure>
+            <figure class="float float--b" data-parallax="-14"><img src="img/products/p5.webp" alt="" width="1200" height="900" /></figure>
+            <figure class="float float--c" data-parallax="18"><img src="img/products/p8.webp" alt="" width="1200" height="900" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="day cat-section" data-theme="light" aria-labelledby="cat-title">
+        <div class="container">
+          <h2 class="visually-hidden" id="cat-title">Categorieën</h2>
+          <div class="cat-tiles">
+            <a class="cat-tile" href="?categorie=panelen" data-cat-tile="panelen"><img src="img/products/p1.webp" alt="" loading="lazy" /><span class="mono">01</span><b>Zonnepanelen</b><small>3 modellen</small></a>
+            <a class="cat-tile" href="?categorie=batterijen" data-cat-tile="batterijen"><img src="img/products/p4.webp" alt="" loading="lazy" /><span class="mono">02</span><b>Thuisbatterijen</b><small>2 modellen</small></a>
+            <a class="cat-tile" href="?categorie=omvormers" data-cat-tile="omvormers"><img src="img/products/p6.webp" alt="" loading="lazy" /><span class="mono">03</span><b>Omvormers</b><small>2 modellen</small></a>
+            <a class="cat-tile" href="?categorie=laadpalen" data-cat-tile="laadpalen"><img src="img/products/p8.webp" alt="" loading="lazy" /><span class="mono">04</span><b>Laadpalen</b><small>1 model</small></a>
+            <a class="cat-tile" href="?categorie=pakketten" data-cat-tile="pakketten"><img src="img/ref-3.webp" alt="" loading="lazy" /><span class="mono">05</span><b>Pakketten</b><small>Incl. installatie</small></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="day shop shop--page" id="catalogus" data-theme="light" aria-labelledby="catalog-title">
+        <div class="container">
+          <div class="shop-head">
+            <h2 class="h2" id="catalog-title" data-reveal>Ons <em class="serif-italic">assortiment.</em></h2>
+            <span class="shop-count mono" id="shop-count" aria-live="polite"></span>
+          </div>
+          <div class="shop-toolbar">
+            <div class="chips" role="group" aria-label="Filter op categorie" id="shop-filters"></div>
+            <label class="sort">
+              <span class="visually-hidden">Sorteren</span>
+              <select id="shop-sort">
+                <option value="featured">Aanbevolen</option>
+                <option value="price-asc">Prijs: laag naar hoog</option>
+                <option value="price-desc">Prijs: hoog naar laag</option>
+              </select>
+            </label>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="day help-band" data-theme="light" aria-labelledby="help-title">
+        <div class="container">
+          <div class="help-card" data-reveal>
+            <div class="help-sun" aria-hidden="true"></div>
+            <div>
+              <span class="label">Persoonlijk advies</span>
+              <h2 class="h2" id="help-title">Twijfelt u over de <em class="serif-italic">juiste combinatie?</em></h2>
+              <p>Bereken eerst wat uw dak oplevert, of laat een adviseur gratis meekijken. U zit nergens aan vast.</p>
+            </div>
+            <div class="help-actions">
+              <a class="btn" href="./#calculator">Bereken uw besparing <svg class="arrow" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <a class="btn btn--ghost" href="contact.html">Gratis advies</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>
