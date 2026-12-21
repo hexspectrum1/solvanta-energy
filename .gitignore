@@ -1,4 +1,10 @@
 node_modules
+.next
+out
 dist
 .claude
 *.log
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,133 @@
+/* Service, area and project pages (phase 1 frontend additions). Reuses the about/shop components. */
+.svc-hero {
+  min-height: 88svh;
+}
+
+.svc-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.svc-products,
+.svc-more {
+  padding: 0 0 var(--section-y);
+}
+
+.svc-products .product-grid {
+  margin-top: 2rem;
+}
+
+.svc-note {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--day-muted);
+}
+
+.svc-more .section-head {
+  margin-bottom: 2rem;
+}
+
+.svc-tiles {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.svc-tiles .cat-tile {
+  min-height: 230px;
+}
+
+@media (max-width: 960px) {
+  .svc-tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 220px;
+  }
+}
+
+.svc-more--top {
+  padding-top: var(--section-y);
+}
+
+.project-grid--flip {
+  margin-top: 1.5rem;
+  grid-template-columns: 1fr 1.4fr;
+}
+
+.project-grid--flip .project--lg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+@media (max-width: 760px) {
+  .project-grid--flip {
+    grid-template-columns: 1fr;
+  }
+  .project-grid--flip .project--lg {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Area cards as links (service-area pages) */
+.svc-areas-band .section-head {
+  margin-bottom: 2rem;
+}
+
+.svc-areas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.svc-areas .area-card {
+  padding: 0;
+  display: block;
+  transition: transform 0.5s var(--ease), box-shadow 0.3s;
+}
+
+.svc-areas .area-card a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.7rem;
+  padding: 1.1rem 1.2rem;
+  color: inherit;
+}
+
+.svc-areas .area-card:hover {
+  transform: translateY(-4px);
+}
+
+.svc-areas .area-card:has([aria-current]) {
+  box-shadow: inset 0 0 0 1px var(--champagne), 0 20px 40px -24px rgba(239, 143, 58, 0.6);
+}
+
+@media (max-width: 760px) {
+  .svc-areas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Home: services row between "Waarom Solvanta" (dark) and the shop (ivory) */
+.svc-more--home {
+  padding: var(--section-y) 0 calc(var(--section-y) * 0.4);
+  background: var(--ivory);
+}
+
+/* Home shows all seven services: 4 columns, first tile wide */
+.svc-more--home .svc-tiles {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.svc-more--home .svc-tiles .cat-tile:first-child {
+  grid-column: span 2;
+}
+
+@media (max-width: 960px) {
+  .svc-more--home .svc-tiles {
+    grid-template-columns: none;
+  }
+  .svc-more--home .svc-tiles .cat-tile:first-child {
+    grid-column: auto;
+  }
+}
