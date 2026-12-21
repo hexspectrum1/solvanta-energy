@@ -1,6 +1,6 @@
 # Solvanta Energy — audit and implementation plan
 
-Status: **phase 1 (Next.js port) done on branch `next-port`**, 21 December 2026. Phase 0 (accounts, decisions D1–D9) is waiting on the client.
+Status: **phase 1 (audit + frontend) in progress on branch `next-port`**; the Next.js port is done. 21 December 2026.
 Scope source: the "Complete production website development" brief.
 
 ---
@@ -97,6 +97,8 @@ The brief forbids invented details. These statements are on the site today and n
 - "Eigen monteurs" (own installers, no subcontractors).
 - The 35 employees figure (currently labelled "illustratief").
 - All product names, brands, prices and specifications.
+- New in phase 1 (service pages): that Solvanta serves business customers (`/zakelijk`), offers maintenance and fault-finding (`/onderhoud`), replaces existing inverters, and installs chargers in about half a day.
+- Warranty and withdrawal terms on `/garantie` and `/herroeping` (drafts, need legal review).
 
 ---
 
@@ -113,7 +115,7 @@ These are the client's or owner's calls. Each one changes what gets built.
 | D5 | PDF quotations | **@react-pdf/renderer**, rendered on the server | Branded layout in code, no headless browser needed. |
 | D6 | Languages | `next-intl`: Dutch at `/`, English at `/en` | Dutch stays the default with clean URLs. |
 | D7 | Error monitoring | **Sentry** (EU region) | Server and client errors in one place. |
-| D8 | E-commerce | **Not in phase 1.** Keep "aanvraag" (request) flow; prepare tables for Mollie only | The brief says do not build checkout until approved. Consumer checkout also triggers Dutch distance-selling rules (14-day withdrawal). |
+| D8 | E-commerce | **Out of scope for now.** Keep "aanvraag" (request) flow; prepare tables for Mollie only | The brief says do not build checkout until approved. Consumer checkout also triggers Dutch distance-selling rules (14-day withdrawal). |
 | D9 | Supabase region | **EU (Frankfurt)** | GDPR data residency. |
 
 Accounts the client must create and own (I cannot create accounts or enter their secrets):
@@ -263,20 +265,18 @@ The default figures (specific yield, tariffs, export charges) must be **checked 
 
 Each phase ends with the same gate: run the app, test the features, check 390 / 768 / 1440 px, browser console and server logs clean, verify database writes and permissions, update the docs. The next phase starts only after the gate passes.
 
+Accounts and decisions (section 2) are a precondition, not a phase: phase 2 cannot start until the Supabase project exists.
+
 | Phase | Goal | Main work | Done when |
 |---|---|---|---|
-| **0. Setup** | Accounts and decisions | Client confirms D1–D9 and creates the accounts; repository moves to the client's GitHub if wanted | Vercel preview and Supabase project exist; env vars set by the owner |
-| **1. Next.js port (no backend)** | Same site, new foundation | Next.js + TypeScript; port all CSS and GSAP scenes; header/footer/cart as components; data still from static files; redirects from old URLs | The new site looks and moves like today's at all widths; Lighthouse baseline recorded |
-| **2. Database and auth** | Data foundation | Migrations for all tables, RLS, `has_permission`, roles seed, storage buckets; demo data seeded with `is_demo = true`; admin login, password reset, MFA option | RLS tests pass for every role (automated SQL tests); login and reset work |
-| **3. Public site on the database** | No hardcoded content | Products, categories, services, FAQs, testimonials, company settings and CMS pages read from the database; new service pages, projects, legal pages; on-demand revalidation | Editing a product in Supabase updates the site without a deploy |
-| **4. Leads, calculator, email** | Real enquiries | Quote wizard, contact and calculator post to server actions; zod validation; Turnstile; rate limits; references; confirmation + admin emails (NL/EN); new calculator engine with settings; newsletter either real (double opt-in) or removed | A test enquiry lands in the database, both emails arrive, spam and flooding are blocked |
-| **5. Admin: catalogue and media** | Content management | Dashboard shell with sidebar; products (create, edit, archive, delete, publish), categories, inventory, specs, images, datasheets, related products; media library with secure uploads | A product manager can publish a new product with photos and it appears on the site |
-| **6. Admin: CRM** | Lead handling | Leads list with search, filters, status pipeline, assignment, notes, activity timeline, notifications, CSV export; customers | Sales manager works a lead from new to won; installer cannot see leads |
-| **7. Quotations** | Sales documents | Quote builder (products, services, labour, extra charges, discounts), server-side VAT, validity date, snapshot on issue, branded PDF, email with link, accept/reject tracking | Issued quote is immutable; PDF totals match the database to the cent |
-| **8. Projects and content modules** | Operations + CMS | Installation projects with assignment and photos; testimonials (with source and consent), FAQs, pages, SEO settings, company settings, users and roles, audit log viewer | Every admin change shows in the audit log with who, what and when |
-| **9. Language, legal, privacy** | Compliance | English translations managed in admin; cookie consent manager (no non-essential scripts before consent); privacy, cookies, terms, warranty, returns pages; GDPR export and deletion workflow; retention job for old leads | Consent is recorded; a data-deletion request removes or anonymises the person's data |
-| **10. SEO, performance, security, launch** | Production | Metadata per page, sitemap, robots, canonical, Open Graph, JSON-LD (LocalBusiness, Product, BreadcrumbList, FAQPage); image and frame optimisation; accessibility pass; security review; dependency audit; Sentry; backups (Supabase PITR); domain + HTTPS; docs | Lighthouse 90+ where practical, no critical security issues, production deployed and tested end to end |
-| **11. E-commerce (only if approved)** | Online payment | Mollie hosted checkout (iDEAL etc.), webhooks, orders, refunds, invoices, customer accounts, withdrawal form | Separate approval and legal review first |
+| **1. Existing website audit and frontend improvements** | Same premium site on the new foundation, with every public page the brief asks for | Audit (section 1). Next.js + TypeScript port with identical look and motion; redirects from old URLs. New pages from static content: service pages (zonnepanelen, thuisbatterijen, omvormers, laadpalen, zakelijk, onderhoud, dakscan), projecten, werkgebied per city, cookies, garantie, herroeping. Services overview on the home page and in the navigation. Remove the fake newsletter success. All new copy only uses confirmed facts; legal texts marked as drafts | All public routes render at 390 / 768 / 1440 px, no console or server errors, no fake success messages left, build passes |
+| **2. Database and authentication** | Data foundation | Supabase (EU) migrations for all tables in section 4; RLS and `has_permission`; roles seed; storage buckets; demo data seeded with `is_demo = true`; admin login, password reset, MFA option; public pages read products, services, FAQs and settings from the database with on-demand revalidation | RLS tests pass for every role; login and reset work; editing a product in Supabase updates the site without a deploy |
+| **3. Admin dashboard and product management** | Content management | `/admin` shell with sidebar and role-aware menu; dashboard overview; products (create, edit, archive, delete, publish), categories, inventory, specifications, images, datasheets, related products; media library with secure uploads; services, FAQs, pages, testimonials (source + consent), company settings, users and roles, audit log | A product manager publishes a new product with photos and it appears on the site; every change shows in the audit log |
+| **4. CRM and enquiry management** | Real enquiries, worked by staff | Quote wizard, contact form and calculator post to server actions with zod validation, Turnstile, honeypot and rate limits; reference numbers; confirmation and staff emails; leads list with search, filters, status pipeline, assignment, notes, activity timeline, notifications, CSV export; customers; installation projects | A test enquiry lands in the database, both emails arrive, spam is blocked; a sales manager works a lead from new to won; an installer cannot see leads |
+| **5. Calculator and quotation system** | Sales tools | Configurable calculator engine (section 5) with admin-editable, versioned settings; quote builder (products, services, labour, extra charges, discounts), server-side VAT, validity date, snapshot on issue, branded PDF, email with link, accept/reject tracking | Calculator unit tests pass; an issued quote is immutable and its PDF totals match the database to the cent |
+| **6. Security, testing and deployment** | Production | English version (`/en`); cookie consent manager; GDPR export and deletion, retention job; SEO (metadata, sitemap, robots, JSON-LD); image and frame optimisation; accessibility pass; security review and dependency audit; automated tests (unit, RLS, end-to-end) in CI; Sentry; backups; Vercel production with domain and HTTPS; staff guide | Lighthouse 90+ where practical, no critical security issues, legal texts reviewed by a Dutch legal professional, production tested end to end |
+
+E-commerce with online payment (Mollie) stays out of scope until it is approved separately (decision D8).
 
 Documentation delivered along the way: `README` (setup), `docs/DEPLOYMENT.md`, `docs/DATABASE.md` (schema + RLS), `docs/ADMIN_GUIDE.md` (Dutch, for staff), `docs/SECURITY.md`, and an updated `CLAUDE.md`.
 
@@ -313,13 +313,13 @@ Nothing below can be invented; until it arrives, the site shows clearly labelled
 
 ## 9. Next step
 
-Confirm decisions D1–D9 (or accept the recommendations) and create the accounts in section 2. Then phase 1, the Next.js port with identical look and motion, can start.
+Finish phase 1 (frontend improvements). In parallel the owner creates the Supabase project (EU, Frankfurt) so phase 2 can start.
 
 ---
 
 ## 10. Progress log
 
-### Phase 1 — Next.js port (done, branch `next-port`)
+### Phase 1, part A — Next.js port (done, branch `next-port`)
 
 - Next.js 16 App Router + TypeScript 6. All CSS and GSAP/Lenis modules carried over unchanged in behaviour.
 - Page markup converted 1:1 from the Vite HTML into JSX (`components/site/generated/`); header, footer, cart and dialogs are server-rendered instead of injected by JavaScript.
@@ -327,4 +327,17 @@ Confirm decisions D1–D9 (or accept the recommendations) and create the account
 - Old URLs (`/webwinkel.html`, `/product.html?id=…`, …) redirect permanently.
 - Fixed during the port: arriving on `/#calculator` (or any home anchor) from another page now lands on the section (the old load-event hook fired too early under Next.js).
 - Verified: home section positions at 1440 px match the live site within 1–3 px; all routes, redirects, cart, product page, quote wizard, page curtain and anchor jumps work; no horizontal overflow at 390 and 768 px; no console or server errors; production build passes.
-- Not yet: Lighthouse baseline (needs a production deploy), reviews section is still rendered in the browser (moves to the server with the database in phase 3).
+- Not yet: Lighthouse baseline (needs a production deploy), reviews section is still rendered in the browser (moves to the server with the database in phase 2).
+
+### Phase 1, part B — frontend improvements (done, branch `next-port`)
+
+- New pages, all static and statically generated:
+  - Service pages: `/zonnepanelen`, `/thuisbatterijen`, `/omvormers`, `/laadpalen`, `/zakelijk`, `/onderhoud`, `/dakscan`, plus the overview `/diensten`. Content in `lib/site/content/services.ts`; one template (`components/site/pages/ServicePage.tsx`).
+  - `/projecten`: sfeerbeelden, clearly labelled as such ("Voorbeeldweergave … geen klantprojecten").
+  - `/werkgebied` and `/werkgebied/[stad]` for the four cities only (no invented local facts).
+  - `/cookies`, `/garantie`, `/herroeping`: draft legal texts, marked "Concepttekst … juridisch controleren".
+- Home: a services row ("Alles voor uw eigen zon") between "Waarom Solvanta" and the shop.
+- Navigation: header "Hoe het werkt" replaced by "Diensten"; phone menu adds Diensten and Projecten; footer gets a Diensten column, real category links, and links to the new legal pages.
+- Removed the fake newsletter sign-up (it showed "U bent aangemeld" without storing anything) and its mention in the privacy text.
+- Verified: all 19 new and changed routes return the right title with no broken images or failed requests at 390 / 768 / 1440 px; unknown services and cities give the 404 page; no horizontal overflow; production build generates 35 pages.
+- Still open in phase 1: Lighthouse baseline (needs a deployment); claims listed in §1.8 await the client.

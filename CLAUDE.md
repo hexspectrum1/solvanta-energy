@@ -25,8 +25,8 @@ Do not invent reviews, certificates, install counts, awards or customer names. T
 - Behaviour and motion are the original vanilla modules in `lib/site/js/`, started once per page load by `lib/site/boot.js` via the client component `SiteScripts`. Links are plain `<a>` (full page loads + curtain transition), **not** `next/link`, so scripts never re-init mid-page.
 - **GSAP + ScrollTrigger** for all scroll animation. **Lenis** for smooth scroll (desktop pointer only; native scroll on touch).
 - Fonts self-hosted via `@fontsource`: **Instrument Serif** (display, 400 + italic only), **Geist Variable** (body), **Geist Mono Variable** (labels, specs, numbers). All CSS is imported globally in `app/layout.tsx`.
-- Routes: `/`, `/producten` (`?categorie=`), `/producten/[categorie]/[slug]`, `/over-ons`, `/contact`, `/privacy`, `/voorwaarden`, 404. Old `*.html` URLs redirect permanently (`next.config.ts`).
-- Data is still static (`lib/site/data/`); phase 3 moves it to Supabase. `lib/site/catalog.ts` is the typed accessor for server code. `ProductCard.tsx` mirrors `cardHTML()` in `shop.js`: keep both in sync until then.
+- Routes: `/`, `/producten` (`?categorie=`), `/producten/[categorie]/[slug]`, `/diensten` + seven service pages (`app/(services)/[dienst]`, content in `lib/site/content/services.ts`), `/projecten`, `/werkgebied` + `/werkgebied/[stad]` (four cities only), `/over-ons`, `/contact`, `/privacy`, `/voorwaarden`, `/cookies`, `/garantie`, `/herroeping`, 404. New pages are built from `components/site/pages/` blocks, not the generated bodies. Old `*.html` URLs redirect permanently (`next.config.ts`).
+- Data is still static (`lib/site/data/`); phase 2 moves it to Supabase. `lib/site/catalog.ts` is the typed accessor for server code. `ProductCard.tsx` mirrors `cardHTML()` in `shop.js`: keep both in sync until then.
 
 ## Folder map
 
@@ -82,7 +82,7 @@ Palette "Golden Hour" — sampled from the reference photos (warm dusk, honey su
 
 - Catalog renders from `lib/site/data/products.js`; filter chips by category; quick-view dialog (`<dialog>`).
 - Cart persists in `localStorage` key `solvanta-cart`; drawer with qty steppers, a "Uw systeem" completeness check (panelen/omvormer/batterij), suggestions, and "Gratis offerte aanvragen" → 3-step quote wizard (`lib/site/js/quote.js`, also used on the home contact section and `/contact`).
-- Forms validate inline in Dutch; on submit show a toast — no network calls.
+- Forms validate inline in Dutch; on submit show a toast — no network calls. No newsletter until there is a real double opt-in (phase 4); never show a success message for something that was not stored.
 
 ## Hero frame sequence
 

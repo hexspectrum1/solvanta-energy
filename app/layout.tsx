@@ -14,6 +14,7 @@ import '@/styles/sections.css';
 import '@/styles/theme.css';
 import '@/styles/upgrade.css';
 import '@/styles/pages.css';
+import '@/styles/services.css';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 

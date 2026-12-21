@@ -1,4 +1,6 @@
 // AUTO-GENERATED from the legacy Vite markup (phase 1 port). Safe to edit by hand from here on.
+import { ServiceTiles } from '@/components/site/pages/blocks';
+
 export default function HomeBody() {
   return (
     <>
@@ -469,6 +471,8 @@ export default function HomeBody() {
           </div>
         </div>
       </section>
+      {/* ═════════ SERVICES ═════════ */}
+      <ServiceTiles title="Alles voor " italic="uw eigen zon." className="svc-more--home" />
       {/* ═════════ SHOP ═════════ */}
       <section className="day shop" id="producten" data-theme="light" aria-labelledby="shop-title">
         <div className="container">

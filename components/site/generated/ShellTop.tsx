@@ -99,8 +99,8 @@ export default function ShellTop() {
         <nav className="main-nav" aria-label="Hoofdmenu">
           <ul>
             <li>
-              <a href="/#verhaal">
-                Hoe het werkt
+              <a href="/diensten" data-nav="services">
+                Diensten
               </a>
             </li>
             <li>
@@ -169,30 +169,44 @@ export default function ShellTop() {
           Home
         </a>
         {" "}
-        <a href="/producten">
+        <a href="/diensten">
           <span className="mono">
             02
+          </span>
+          Diensten
+        </a>
+        {" "}
+        <a href="/producten">
+          <span className="mono">
+            03
           </span>
           Webwinkel
         </a>
         {" "}
+        <a href="/projecten">
+          <span className="mono">
+            04
+          </span>
+          Projecten
+        </a>
+        {" "}
         <a href="/#calculator">
           <span className="mono">
-            03
+            05
           </span>
           Besparing
         </a>
         {" "}
         <a href="/over-ons">
           <span className="mono">
-            04
+            06
           </span>
           Over ons
         </a>
         {" "}
         <a href="/contact">
           <span className="mono">
-            05
+            07
           </span>
           Contact
         </a>

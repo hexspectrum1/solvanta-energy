@@ -47,22 +47,6 @@ export default function ShellBottom() {
               <p className="footer-about">
                 Zonnepanelen, thuisbatterijen en installatie in de Randstad. Opgericht in 2018 in Amsterdam. Eigen monteurs, vaste prijzen.
               </p>
-              <form className="newsletter" data-newsletter="" noValidate>
-                <label className="visually-hidden" htmlFor="nl-email">
-                  E-mailadres voor de nieuwsbrief
-                </label>
-                {" "}
-                <input id="nl-email" name="email" type="email" placeholder="Uw e-mailadres" autoComplete="email" required />
-                {" "}
-                <button type="submit" aria-label="Aanmelden voor de nieuwsbrief">
-                  <svg aria-hidden="true">
-                    <use href="#i-arrow" />
-                  </svg>
-                </button>
-              </form>
-              <p className="newsletter-note">
-                Vier keer per jaar tips over besparen. Afmelden kan altijd.
-              </p>
             </div>
             <div>
               <h3 className="footer-h">
@@ -70,27 +54,27 @@ export default function ShellBottom() {
               </h3>
               <ul>
                 <li>
-                  <a href="/#producten" data-filter-link="panelen">
+                  <a href="/producten?categorie=panelen">
                     Zonnepanelen
                   </a>
                 </li>
                 <li>
-                  <a href="/#producten" data-filter-link="batterijen">
+                  <a href="/producten?categorie=batterijen">
                     Thuisbatterijen
                   </a>
                 </li>
                 <li>
-                  <a href="/#producten" data-filter-link="omvormers">
+                  <a href="/producten?categorie=omvormers">
                     Omvormers
                   </a>
                 </li>
                 <li>
-                  <a href="/#producten" data-filter-link="laadpalen">
+                  <a href="/producten?categorie=laadpalen">
                     Laadpalen
                   </a>
                 </li>
                 <li>
-                  <a href="/#producten" data-filter-link="pakketten">
+                  <a href="/producten?categorie=pakketten">
                     Complete pakketten
                   </a>
                 </li>
@@ -98,37 +82,52 @@ export default function ShellBottom() {
             </div>
             <div>
               <h3 className="footer-h">
-                Solvanta
+                Diensten
               </h3>
               <ul>
                 <li>
+                  <a href="/zonnepanelen">
+                    Zonnepanelen
+                  </a>
+                </li>
+                <li>
+                  <a href="/thuisbatterijen">
+                    Thuisbatterijen
+                  </a>
+                </li>
+                <li>
+                  <a href="/laadpalen">
+                    Laadpalen
+                  </a>
+                </li>
+                <li>
+                  <a href="/zakelijk">
+                    Zakelijk
+                  </a>
+                </li>
+                <li>
+                  <a href="/onderhoud">
+                    Onderhoud
+                  </a>
+                </li>
+                <li>
+                  <a href="/dakscan">
+                    Gratis dakscan
+                  </a>
+                </li>
+                <li>
+                  <a href="/projecten">
+                    Projecten
+                  </a>
+                </li>
+                <li>
+                  <a href="/werkgebied">
+                    Werkgebied
+                  </a>
+                </li>
+                <li>
                   <a href="/over-ons">
                     Over ons
-                  </a>
-                </li>
-                <li>
-                  <a href="/#verhaal">
-                    Hoe het werkt
-                  </a>
-                </li>
-                <li>
-                  <a href="/over-ons#werkwijze">
-                    Installatie
-                  </a>
-                </li>
-                <li>
-                  <a href="/#calculator">
-                    Besparingscalculator
-                  </a>
-                </li>
-                <li>
-                  <a href="/#faq">
-                    Veelgestelde vragen
-                  </a>
-                </li>
-                <li>
-                  <a href="/contact">
-                    Offerte aanvragen
                   </a>
                 </li>
               </ul>
@@ -179,8 +178,14 @@ export default function ShellBottom() {
               <a href="/voorwaarden">
                 Voorwaarden
               </a>
-              <a href="/privacy#cookies">
+              <a href="/cookies">
                 Cookies
+              </a>
+              <a href="/garantie">
+                Garantie
+              </a>
+              <a href="/herroeping">
+                Herroeping
               </a>
             </span>
           </div>

@@ -95,7 +95,7 @@ export default function PrivacyBody() {
               3. Waarom wij gegevens verwerken
             </h2>
             <p>
-              Wij gebruiken uw gegevens om uw aanvraag te beantwoorden, een offerte op te stellen, de installatie uit te voeren, garantie te verlenen en, als u zich aanmeldt, u onze nieuwsbrief te sturen. De grondslagen zijn het uitvoeren van een overeenkomst, een wettelijke verplichting (zoals de fiscale bewaarplicht) en uw toestemming.
+              Wij gebruiken uw gegevens om uw aanvraag te beantwoorden, een offerte op te stellen, de installatie uit te voeren, en garantie te verlenen. De grondslagen zijn het uitvoeren van een overeenkomst, een wettelijke verplichting (zoals de fiscale bewaarplicht) en uw toestemming.
             </p>
             <h2 id="bewaren">
               4. Hoe lang wij gegevens bewaren
@@ -113,7 +113,8 @@ export default function PrivacyBody() {
               6. Cookies
             </h2>
             <p>
-              Deze website plaatst geen tracking- of advertentiecookies. Uw winkelwagen wordt alleen lokaal in uw eigen browser opgeslagen (localStorage) en niet naar ons verstuurd tot u een aanvraag verzendt.
+              {"Deze website plaatst geen tracking- of advertentiecookies. Uw winkelwagen wordt alleen lokaal in uw eigen browser opgeslagen (localStorage) en niet naar ons verstuurd tot u een aanvraag verzendt. Meer in de "}
+              <a href="/cookies">cookieverklaring</a>.
             </p>
             <h2 id="rechten">
               7. Uw rechten

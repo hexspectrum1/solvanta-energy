@@ -3,7 +3,7 @@ import ShellTop from './generated/ShellTop';
 import ShellBottom from './generated/ShellBottom';
 import { SiteScripts } from './SiteScripts';
 
-export type PageKey = 'home' | 'shop' | 'about' | 'contact' | 'product' | 'legal' | '404';
+export type PageKey = 'home' | 'shop' | 'about' | 'contact' | 'product' | 'legal' | '404' | 'services' | 'projects' | 'area';
 
 /**
  * Wraps every public page with the shared shell (icon sprite, header, menu,
