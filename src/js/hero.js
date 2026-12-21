@@ -8,8 +8,10 @@ export function initHero() {
   const section = $('.hero');
   const canvas = $('#hero-canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
-  const mobile = window.matchMedia('(max-width: 760px)').matches;
-  const base = mobile ? 'frames/m/' : 'frames/';
+  // Upright phones and tablets get the portrait cut (sharp, full resolution where it is
+  // visible); landscape screens get the full-width frames.
+  const portrait = window.matchMedia('(orientation: portrait) and (max-width: 1100px)').matches;
+  const base = portrait ? 'frames/p/' : 'frames/';
   const src = (i) => `${base}frame_${String(i + 1).padStart(4, '0')}.webp`;
 
   const frames = new Array(FRAME_COUNT);
@@ -34,7 +36,7 @@ export function initHero() {
   setTimeout(release, 3000);
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(canvas.clientWidth * dpr);
     const h = Math.round(canvas.clientHeight * dpr);
     // Setting canvas size clears it: skip when nothing changed (phone address bar
@@ -75,9 +77,10 @@ export function initHero() {
       h = ch;
       w = ch * ir;
     }
-    // On phones, keep the house (right-of-centre) in frame.
-    const fx = mobile ? 0.62 : 0.5;
-    ctx.drawImage(img, (cw - w) * fx, (ch - h) / 2, w, h);
+    // The portrait cut is already centred on the house.
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
     section.classList.add('has-canvas');
   }
 

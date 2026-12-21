@@ -34,7 +34,7 @@ src/page.js             sub-page entry (product detail renderer, legal, 404)
 src/css/                tokens, base, components, sections, theme (glass + Golden Hour overrides), pages
 src/js/                 one module per feature (hero-sequence, story, shop, cart, calculator, ...)
 src/data/products.js    product catalog (single source of truth for the shop)
-public/frames/          hero frame sequence, webp, frame_0001.webp …  (desktop) and frames/m/ (mobile)
+public/frames/          hero frame sequence, webp, frame_0001.webp …  (desktop) and frames/p/ (portrait cut)
 public/img/             reference photography (webp); img/products/p1–p8.webp studio product shots; garage.webp, street.webp lifestyle
 scripts/                ffmpeg helpers to regenerate frames
 ```
@@ -82,7 +82,7 @@ Palette "Golden Hour" — sampled from the reference photos (warm dusk, honey su
 
 ## Hero frame sequence
 
-Generated from `final shot.mp4` (1344×768, 24fps, 158 frames) with `scripts/frames.sh`. Desktop frames 1344w webp q72, mobile 720w. Canvas draws with `object-fit: cover` math and preloads progressively (first frame first).
+Generated from `final shot.mp4` (1344×768, 24fps, 158 frames) with `scripts/frames.sh`. Landscape frames 1344w webp q72; portrait frames (`frames/p/`) are a 576×768 cut around the house, enlarged to 720×960, used when the screen is upright and ≤1100px wide. Canvas draws with `object-fit: cover` math and preloads progressively (first frame first).
 
 ## Quality checks before saying "done"
 
