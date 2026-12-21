@@ -1,0 +1,23 @@
+# Type-checks and builds the Next.js app on every push and pull request.
+# Hosting moves to Vercel; GitHub Pages cannot run Next.js server features.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
